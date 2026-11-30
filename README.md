@@ -36,10 +36,10 @@ As entidades representam somente as colunas de suas tabelas, sem propriedades de
 | Método | Rota | Acesso |
 |---|---|---|
 | `POST` | `/api/auth/login` | Anônimo |
-| `PATCH` | `/api/auth/password` | JWT obrigatório |
-| `GET` | `/api/auth/me` | JWT obrigatório |
+| `PATCH` | `/api/auth/senha` | JWT obrigatório |
+| `GET` | `/api/auth/perfil` | JWT obrigatório |
 
-O login recebe `login`, `senha` e `origem` (`Web` ou `Mobile`). Em caso de sucesso, grava um registro em `ac_log` usando `AcLogAcaoEnum.Login` (`1`) e os códigos de origem (`Web=1`, `Mobile=2`); a data é preenchida pelo default do banco. A troca de senha recebe `login`, `senhaAtual` e `novaSenha`; o login informado deve corresponder ao usuário do token. O endpoint `me` retorna os dados do usuário autenticado e da pessoa relacionada.
+O login recebe `login`, `senha` e `origem` (`Web` ou `Mobile`). Em caso de sucesso, grava um registro em `ac_log` usando `AcLogAcaoEnum.Login` (`1`) e os códigos de origem (`Web=1`, `Mobile=2`); a data é preenchida pelo default do banco. A troca de senha recebe `login`, `senhaAtual` e `novaSenha`; o login informado deve corresponder ao usuário do token. O endpoint `perfil` retorna os dados do usuário autenticado e da pessoa relacionada.
 
 Os endpoints protegidos usam o atributo padrão `[Authorize]`. O middleware valida o JWT e o identificador do usuário, disponibilizando o `userId` no contexto HTTP para o controller. O atributo pode ser aplicado ao controller inteiro; endpoints marcados com `[AllowAnonymous]` continuam públicos.
 

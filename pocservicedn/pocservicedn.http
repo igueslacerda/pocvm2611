@@ -12,12 +12,12 @@ Content-Type: application/json
 }
 
 ### Consultar usuário e pessoa relacionada (JWT obrigatório)
-GET {{pocservicedn_HostAddress}}/api/auth/me
+GET {{pocservicedn_HostAddress}}/api/auth/perfil
 Authorization: Bearer {{accessToken}}
 Accept: application/json
 
 ### Alterar senha (JWT obrigatório)
-PATCH {{pocservicedn_HostAddress}}/api/auth/password
+PATCH {{pocservicedn_HostAddress}}/api/auth/senha
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
