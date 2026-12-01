@@ -5,6 +5,9 @@ namespace pocservicedn.Services;
 public interface IAuthenticationService
 {
     Task<LoginResponse?> LoginAsync(LoginRequest request, CancellationToken cancellationToken);
+    Task<LoginResponse?> RefreshTokenAsync(
+        int authenticatedUserId,
+        CancellationToken cancellationToken);
     Task<ChangePasswordResult> ChangePasswordAsync(
         int authenticatedUserId,
         ChangePasswordRequest request,

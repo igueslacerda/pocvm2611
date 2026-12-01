@@ -29,6 +29,19 @@ public sealed class AuthController(IAuthenticationService authenticationService)
             : Ok(response);
     }
 
+    [HttpPost("refresh")]
+    [ProducesResponseType<LoginResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<LoginResponse>> RefreshToken(
+        CancellationToken cancellationToken)
+    {
+        var response = await authenticationService.RefreshTokenAsync(
+            HttpContext.GetAuthenticatedUserId(),
+            cancellationToken);
+        return response is null ? NotFound() : Ok(response);
+    }
+
     [HttpPatch("senha")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]

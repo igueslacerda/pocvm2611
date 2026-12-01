@@ -25,7 +25,7 @@ if (string.IsNullOrWhiteSpace(jwtKey) || Encoding.UTF8.GetByteCount(jwtKey) < 32
     throw new InvalidOperationException("JWT key must contain at least 32 UTF-8 bytes.");
 }
 
-var tokenLifetimeMinutes = builder.Configuration.GetValue("Jwt:ExpirationMinutes", 60);
+var tokenLifetimeMinutes = builder.Configuration.GetValue("Jwt:ExpirationMinutes", 10);
 if (tokenLifetimeMinutes is < 1 or > 1440)
 {
     throw new InvalidOperationException("JWT expiration must be between 1 and 1440 minutes.");

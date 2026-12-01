@@ -44,6 +44,19 @@ public sealed class AuthenticationService(
         return jwtTokenService.CreateToken(usuario);
     }
 
+    public async Task<LoginResponse?> RefreshTokenAsync(
+        int authenticatedUserId,
+        CancellationToken cancellationToken)
+    {
+        var usuario = await usuarioRepository.ObterPorIdAsync(authenticatedUserId, cancellationToken);
+        if (usuario is null)
+        {
+            return null;
+        }
+
+        return jwtTokenService.CreateToken(usuario);
+    }
+
     public async Task<ChangePasswordResult> ChangePasswordAsync(
         int authenticatedUserId,
         ChangePasswordRequest request,

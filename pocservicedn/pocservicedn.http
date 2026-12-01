@@ -11,6 +11,10 @@ Content-Type: application/json
   "origem": "Web"
 }
 
+### Renovar token (JWT obrigatório; usuário identificado pelo contexto autenticado)
+POST {{pocservicedn_HostAddress}}/api/auth/refresh
+Authorization: Bearer {{accessToken}}
+
 ### Consultar usuário e pessoa relacionada (JWT obrigatório)
 GET {{pocservicedn_HostAddress}}/api/auth/perfil
 Authorization: Bearer {{accessToken}}
