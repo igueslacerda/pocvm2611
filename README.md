@@ -17,20 +17,6 @@ dotnet run --project .\pocservicedn
 
 Em produção, mantenha a chave JWT e a senha do banco em um gerenciador de segredos ou variáveis de ambiente, nunca no repositório. O serviço rejeita chaves JWT menores que 32 bytes. O issuer, audience e validade do token estão configurados em `pocservicedn/appsettings.json`.
 
-## Banco de dados e senhas
-
-O `DbContext` mapeia as tabelas existentes e não cria nem altera o schema automaticamente. Antes de armazenar senhas com o hasher padrão do ASP.NET Core, aumente o tamanho da coluna, pois o hash não cabe em `varchar(50)`:
-
-```sql
-ALTER TABLE public.ac_usuario
-    ALTER COLUMN senha TYPE character varying(255);
-```
-
-`ac_usuario.senha` deve conter hashes gerados pelo `PasswordHasher` do ASP.NET Core, e não senhas em texto puro. Senhas já existentes em texto puro precisam ser convertidas antes de serem usadas neste fluxo.
-Se o login registrar que o hash armazenado não é Base64 válido, verifique se a coluna contém texto puro ou se o hash foi truncado; mantenha a coluna com pelo menos 255 caracteres.
-
-As entidades representam somente as colunas de suas tabelas, sem propriedades de navegação. Consultas que precisam de dados relacionados fazem o `JOIN` explicitamente; o perfil do usuário é um exemplo.
-
 ## Endpoints
 
 | Método | Rota | Acesso |
